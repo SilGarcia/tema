@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoTech - Dashboard</title>
+
+  <style>
+    :root{
+      --bg: #0f1720;
+      --card: #111827;
+      --accent: #10b981;
+      --muted: #9ca3af;
+      --text: #e6f4ea;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #071423 0%, #071a10 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 24px;
+      background:linear-gradient(90deg, rgba(16,185,129,0.06), rgba(16,185,129,0.03));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(4px);
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:42px;
+      height:42px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent), #06b6d4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#05201b;
+      box-shadow:0 6px 18px rgba(16,185,129,0.12);
+    }
+    nav{display:flex; gap:12px; align-items:center;}
+    .nav-link{
+      color:var(--text);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:8px;
+      font-size:14px;
+    }
+    .nav-link:hover{background:var(--glass)}
+    .btn-logout{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap:20px;
+      padding:28px;
+      width:100%;
+      max-width:1200px;
+      margin:20px auto;
+      flex:1;
+    }
+
+    .sidebar{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+      min-height:300px;
+    }
+    .welcome-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:22px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    h1{margin:0 0 8px 0; font-size:20px}
+    p.lead{margin:0 0 12px 0; color:var(--muted)}
+
+    .projects{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:10px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    footer{
+      text-align:center;
+      padding:12px 16px;
+      font-size:13px;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* responsivo */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr; padding:16px}
+      header{padding:12px}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ET</div>
+      <div>
+        <div style="font-weight:700">EcoTech</div>
+        <div style="font-size:12px;color:var(--muted)">Painel de projetos</div>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="projects.html">Projetos</a>
+      <a class="nav-link" href="profile.html">Perfil</a>
+      <button class="btn-logout" id="logoutBtn">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <aside class="sidebar" aria-label="Menu lateral">
+      <h2 style="font-size:16px;margin:0 0 8px 0">Menu</h2>
+      <nav style="display:flex;flex-direction:column;gap:8px">
+        <a class="nav-link" href="dashboard.html">Resumo</a>
+        <a class="nav-link" href="dashboard.html#meus-projetos">Meus Projetos</a>
+        <a class="nav-link" href="dashboard.html#relatorios">Relatórios</a>
+        <a class="nav-link" href="dashboard.html#config">Configurações</a>
+      </nav>
+    </aside>
+
+    <section class="welcome-card" aria-live="polite">
+      <h1 id="greeting">Bem-vindo</h1>
+      <p class="lead" id="subGreeting">Carregando informações do usuário...</p>
+
+      <div id="dashboardContent" style="margin-top:18px">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="min-width:0">
+            <div style="font-size:13px;color:var(--muted)">Status</div>
+            <div style="font-weight:700">Conectado</div>
+          </div>
+          <div style="min-width:0">
+            <div style="font-size:13px;color:var(--muted)">Projetos</div>
+            <div style="font-weight:700">3 ativos</div>
+          </div>
+        </div>
+
+        <div id="meus-projetos" class="projects" aria-label="Projetos">
+          <div class="card">
+            <strong>Projeto: Energia Solar</strong>
+            <p style="margin:8px 0 0;color:var(--muted)">Painel informativo e monitoramento.</p>
+          </div>
+          <div class="card">
+            <strong>Projeto: Reciclagem Digital</strong>
+            <p style="margin:8px 0 0;color:var(--muted)">Aplicativo de logística reversa.</p>
+          </div>
+          <div class="card">
+            <strong>Projeto: IoT Verde</strong>
+            <p style="margin:8px 0 0;color:var(--muted)">Sensores para economia de água.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    EcoTech — Desenvolvido pela Etec Darcy Pereira de Moraes
+  </footer>
+
+  <script>
+    // Função para obter o nome do usuário autenticado.
+    // Estratégias possíveis: localStorage (recomendado para demo), query param ou cookie.
+    (function(){
+      // tenta obter de localStorage
+      const usuario = localStorage.getItem('usuario') || localStorage.getItem('username');
+
+      function redirectToLogin(){
+        alert('Você precisa estar autenticado. Será redirecionado para a tela de login.');
+        window.location.href = 'index.html'; // ajustar conforme rota do projeto
+      }
+
+      if(!usuario){
+        // se não encontrou usuário, tenta ler query param ?user=Nome
+        const params = new URLSearchParams(window.location.search);
+        const userParam = params.get('user');
+        if(userParam){
+          showUser(userParam);
+        } else {
+          // não autenticado -> redireciona
+          redirectToLogin();
+        }
+      } else {
+        showUser(usuario);
+      }
+
+      function showUser(name){
+        const greeting = document.getElementById('greeting');
+        const sub = document.getElementById('subGreeting');
+        greeting.textContent = `Olá, ${name}!`;
+        sub.textContent = 'Bem-vindo ao painel EcoTech — aqui você encontra os projetos em andamento.';
+      }
+
+      // logout
+      document.getElementById('logoutBtn').addEventListener('click', function(){
+        localStorage.removeItem('usuario');
+        localStorage.removeItem('username');
+        // opcional: limpar tudo
+        // localStorage.clear();
+        window.location.href = 'index.html';
+      });
+
+    })();
+  </script>
+</body>
+</html>
